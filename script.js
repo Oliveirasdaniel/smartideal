@@ -61,7 +61,7 @@ const PROBLEMAS = {
   },
   bateria: {
     titulo: "Troca de bateria",
-    texto: "Descarrega rápido, desliga sozinho, está estufada ou com a saúde baixa.",
+    texto: "O celular descarrega rápido ou desliga sozinho. A bateria pode estar estufada ou com a saúde baixa.",
     prazo: "Geralmente no mesmo dia",
     frase: "a bateria está descarregando rápido",
   },
@@ -79,7 +79,7 @@ const PROBLEMAS = {
   },
   placa: {
     titulo: "Reparo em placa",
-    texto: "Não liga, molhou, oxidou ou entrou em curto. Diagnóstico e conserto direto na placa, com microscópio e micro-soldagem.",
+    texto: "Não liga, molhou, oxidou ou entrou em curto. Diagnóstico e conserto direto na placa, com microscópio e microssoldagem.",
     prazo: "Prazo informado após o diagnóstico",
     frase: "ele não liga ou parece ser problema na placa",
   },
@@ -132,7 +132,7 @@ function nomeDoAparelho(marca, texto) {
 function montarMensagem(marca, problema, texto) {
   const aparelho = nomeDoAparelho(marca, texto);
   if (problema === "pelicula") {
-    return `Olá, Smart Ideal! Quero película ou acessórios para o meu ${aparelho}. O que vocês têm disponível?`;
+    return `Olá, Smart Ideal! Quero película ou acessórios para o meu ${aparelho}. Quais opções vocês têm disponíveis?`;
   }
   return `Olá, Smart Ideal! Tenho um ${aparelho} e ${PROBLEMAS[problema].frase}. Podem me passar um orçamento?`;
 }
@@ -796,7 +796,7 @@ botaoLocalizar.addEventListener("click", () => {
 
       const maisPerto = medidas[0];
       escolherLoja(maisPerto.l);
-      statusLocal.textContent = `A loja mais perto é a da ${maisPerto.l.querySelector("strong").textContent}, a ${formatarDistancia(maisPerto.km)} em linha reta.`;
+      statusLocal.textContent = `A loja mais próxima fica no endereço ${maisPerto.l.querySelector("strong").textContent}, a ${formatarDistancia(maisPerto.km)} em linha reta.`;
     },
     (erro) => {
       botaoLocalizar.disabled = false;
